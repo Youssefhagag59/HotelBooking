@@ -1,0 +1,12 @@
+namespace HotelBooking.Application.Features.HotelSearch.Queries.Validators
+{
+    public class SearchRoomsByTypeQueryValidator : AbstractValidator<SearchRoomsByTypeQuery>
+    {
+        public SearchRoomsByTypeQueryValidator()
+        {
+            RuleFor(s => s.RoomTypeName)
+                .RequiredField(nameof(SearchRoomsByTypeQuery.RoomTypeName))
+                .MaxLengthField(nameof(SearchRoomsByTypeQuery.RoomTypeName), 100);
+        }
+    }
+}

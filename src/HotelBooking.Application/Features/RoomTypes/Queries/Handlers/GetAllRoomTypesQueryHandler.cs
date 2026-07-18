@@ -1,0 +1,25 @@
+namespace HotelBooking.Application.Features.RoomTypes.Queries.Handlers
+{
+    public class GetAllRoomTypesQueryHandler : IRequestHandler<GetAllRoomTypesQuery, Result<IEnumerable<RoomTypeDTO>>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+
+        public GetAllRoomTypesQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        {
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
+        }
+
+        public async Task<Result<IEnumerable<RoomTypeDTO>>> Handle(GetAllRoomTypesQuery request, CancellationToken cancellationToken)
+        {
+            var spec = RoomTypeCriteriaSpecification.ByStatus(request.IsActive);
+
+            var roomTypes = await _unitOfWork.GetRepository<RoomType>().GetAllAsync([spec]);
+
+            var roomTypeDtos = _mapper.Map<List<RoomTypeDTO>>(roomTypes);
+
+            return roomTypeDtos;
+        }
+    }
+}
